@@ -1,24 +1,24 @@
 # Cell Image Preprocessing & Classification Explorer
 
-[Back to portfolio](../../README.md)
+[Run the app and view the source](https://github.com/Tc2O7/cell-image-explorer) · [Back to portfolio](../../README.md)
 
-DATA3888, Semester 1 2025 — team capstone project at the University of Sydney.
+DATA3888, Semester 1 2025. University of Sydney.
 
 ## Background
 
-Our group looked at the effect of image preprocessing on histopathology image classification. We worked with three classes of H&E image patches and compared different preprocessing methods and classification models.
+Our group studied how image preprocessing affects the classification of three types of H&E image patches. We compared several preprocessing methods and trained CNNs on the resulting images.
 
-My main contribution was the Shiny for Python app. I did some early exploratory work, but spent most of the project building the application so that the preprocessing and model results could actually be explored interactively. All the app functionality was implemented by me; the training of the models was team work.
+I did some exploratory work early in the semester, then focused on building the Shiny for Python application. I wrote the interface and server logic, integrated the models trained by the team, and implemented all the interactive features.
 
 ## The application
 
 There are two main pages, Preprocessing and Prediction.
 
-- The preprocessing page supports seven methods (normalisation, augmentation, segmentation, HOG, Gaussian smoothing and contrast enhancement among them). Users can apply up to two methods in sequence, compare the original and processed images, and download the result.
-- The prediction page integrates eight trained Keras CNN configurations, including the no-preprocessing baseline. Users can upload up to ten images at once and choose the model to run. The app displays class predictions and confidence scores.
-- Predictions can be viewed alongside the original image, the processed input, and an input-gradient saliency map. Processed images, predictions and visualisation outputs can be exported.
+- Explore seven image transformations and apply up to two in sequence. Compare both versions of the image and download the result.
+- Choose one of eight CNN configurations, including the baseline, and run inference on up to ten images at once.
+- View the predicted classes, confidence scores, processed inputs and input-gradient saliency maps. Export the results for further inspection.
 
-One important distinction was keeping the preprocessing experiment separate from the prediction workflow: the input to a trained model has to follow the preprocessing used for that model. The app does not claim that models were trained on every possible combination shown in the explorer.
+I kept the interactive preprocessing experiments separate from model inference because each CNN expects the preprocessing used during its training.
 
 ## How it fits together
 
@@ -36,8 +36,6 @@ flowchart TD
     Gradient --> Display
 ```
 
-Python, Shiny for Python, TensorFlow/Keras, OpenCV, scikit-image, NumPy and Pillow were the main tools used in the app. Shiny's reactive state was particularly useful for keeping the UI, selected settings and prediction displays in sync.
+I used Python, Shiny, TensorFlow, Keras, OpenCV, scikit-image, NumPy and Pillow. Shiny's reactive state helped keep the settings and prediction displays in sync.
 
-The saliency maps are input-gradient visualisations, not Grad-CAM. They show the model's local sensitivity rather than providing a clinical explanation. This was a research demonstration, not a clinical diagnostic system.
-
-The original app, dataset and trained models are in a university project repository and aren't distributed here.
+The [public version](https://github.com/Tc2O7/cell-image-explorer) contains the app with synthetic images and small demo CNNs. The original training data and models remain in the coursework repository.
