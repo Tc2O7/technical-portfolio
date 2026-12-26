@@ -38,4 +38,4 @@ flowchart TD
 
 I used Python, Shiny, TensorFlow, Keras, OpenCV, scikit-image, NumPy and Pillow. Shiny's reactive state helped keep the settings and prediction displays in sync.
 
-The [public version](https://github.com/Tc2O7/cell-image-explorer) contains the app with synthetic images and small demo CNNs. The original training data and models remain in the coursework repository.
+The [public version](https://github.com/Tc2O7/cell-image-explorer) includes the eight coursework models, a CC0 example image and a new Grad-CAM view. There is also an optional synthetic demo. The original training dataset is not included.
